@@ -3,10 +3,12 @@ import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.*;
 import static org.bytedeco.javacpp.Loader.extractResource;
 
+final int SCREEN_HEIGHT = 1080;
+final int SCREEN_WIDTH = SCREEN_HEIGHT * 16 / 9;
 
 void main() throws IOException {
 
-    InitWindow(1920, 1080, "");
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Cargar una textura");
     final int frameRate = GetMonitorRefreshRate(1);
     SetTargetFPS(frameRate);
 
@@ -30,3 +32,4 @@ void main() throws IOException {
     CloseWindow();
 
 }
+

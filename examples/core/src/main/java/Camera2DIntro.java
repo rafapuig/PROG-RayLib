@@ -2,16 +2,16 @@ import static com.raylib.Colors.*;
 import static com.raylib.Helpers.newVector2;
 import static com.raylib.Raylib.*;
 
+
+final int SCREEN_HEIGHT = 720;
+final int SCREEN_WIDTH = SCREEN_HEIGHT * 16 / 9;
+
 void main() {
 
-    final int screenWidth = 1280;
-    final int screenHeight = 720;
-
-    InitWindow(screenWidth, screenHeight, "Camera 2D Intro");
-    SetTargetFPS(60);
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Camera 2D Intro");
+    SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
     final int playerSize = 50 * 2;
-
     final int playerSpeed = 4;
 
     Rectangle player = new Rectangle()
@@ -30,7 +30,7 @@ void main() {
             // Punto 0,0 para la cámara (centro de player)
             .target(newVector2(player.x() + playerSize / 2f, player.y() + playerSize / 2f))
             // En que punto de la pantalla pintar el 0,0 (en medio)
-            .offset(newVector2(screenWidth / 2f, screenHeight / 2f))
+            .offset(newVector2(SCREEN_WIDTH / 2f, SCREEN_HEIGHT / 2f))
             // Con qué nivel de escala
             .zoom(1.f)
             // Y rotación en grados clockwise

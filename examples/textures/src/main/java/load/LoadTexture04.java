@@ -8,7 +8,7 @@ final int SCREEN_WIDTH = SCREEN_HEIGHT * 16 / 9;
 void main() throws IOException {
 
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Ejemplo de carga de textura");
-    SetTargetFPS(GetMonitorRefreshRate(1));
+    SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
     // Carga las texturas desde la carpeta de recursos del módulo
     Texture texture = AssetManager.loadTexture("character.png");

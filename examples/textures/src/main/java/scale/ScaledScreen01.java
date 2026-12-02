@@ -12,16 +12,21 @@ final int VIRTUAL_WIDTH = VIRTUAL_HEIGHT * 4 / 3;
 
 void main() throws IOException {
 
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Ejemplo de escalado de pantalla virtual");
-    SetTargetFPS(GetMonitorRefreshRate(1));
+    SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
-    Texture texture = LoadTexture(Loader.cacheResource("log.png").getAbsolutePath());
+    Texture texture = LoadTexture(Loader.cacheResource("Overworld.png").getAbsolutePath());
 
     Vector2 position = Vector2Zero();
 
     RenderTexture renderTexture = LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
 
     while (!WindowShouldClose()) {
+
+        if(IsKeyPressed(KEY_F11)) {
+            ToggleFullscreen();
+        }
 
         BeginTextureMode(renderTexture);
         ClearBackground(LIGHTGRAY);
@@ -45,6 +50,9 @@ void main() throws IOException {
         float x = (GetScreenWidth() - width) / 2;
         float y = (GetScreenHeight() - height) / 2;
 
+        /**
+         * Dibujar en el framebuffer (la pantalla)
+         */
         BeginDrawing();
         ClearBackground(BLACK);
 
@@ -55,11 +63,11 @@ void main() throws IOException {
          */
         DrawTexturePro(
                 renderTexture.texture(),
-                newRectangle(0, 0, VIRTUAL_WIDTH, -VIRTUAL_HEIGHT),
-                newRectangle(x, y, width, height),
-                Vector2Zero(),
-                0f,
-                WHITE
+                newRectangle(0, 0, VIRTUAL_WIDTH, -VIRTUAL_HEIGHT), // source
+                newRectangle(x, y, width, height),  // destination
+                Vector2Zero(), // origin
+                0f, // rotation
+                WHITE // tint
         );
 
         EndDrawing();

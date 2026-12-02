@@ -20,7 +20,7 @@ int ANIMATION_FRAMES_SPEED = 8; // Frames por segundo de la animación
 void main() throws IOException {
 
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Ejemplo de sprite (animación)");
-    int frameRate = GetMonitorRefreshRate(1);
+    int frameRate = GetMonitorRefreshRate(GetCurrentMonitor());
     SetTargetFPS(frameRate);
 
     Texture texture = AssetManager.loadTexture("character.png");
