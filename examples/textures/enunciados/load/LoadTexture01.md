@@ -60,3 +60,8 @@ Al ejecutar el programa aparecerá una ventana con fondo gris claro en la que se
 3. Dibujar varias texturas simultáneamente.
 4. Cambiar la organización de las carpetas y adaptar las rutas utilizadas para cargar las imágenes.
 5. Probar qué sucede cuando se indica una ruta incorrecta o una imagen que no existe.
+
+
+## Recursos
+Las imagenes se encuentran en el siguiente enlace:
+https://opengameart.org/content/zelda-like-tilesets-and-sprites
