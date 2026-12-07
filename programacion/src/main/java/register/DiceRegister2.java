@@ -18,43 +18,28 @@ final int RIGHT = 1;
 record Coordinate(int vertical, int horizontal) {
 }
 
-final Coordinate[] one = {
-        new Coordinate(MIDDLE, CENTER)
-};
+final Coordinate TOP_LEFT = new Coordinate(TOP, LEFT);
+final Coordinate TOP_RIGHT = new Coordinate(TOP, RIGHT);
+final Coordinate MIDDLE_LEFT = new Coordinate(MIDDLE, LEFT);
+final Coordinate MIDDLE_CENTER = new Coordinate(MIDDLE, CENTER);
+final Coordinate MIDDLE_RIGHT = new Coordinate(MIDDLE, RIGHT);
+final Coordinate BOTTOM_LEFT = new Coordinate(BOTTOM, LEFT);
+final Coordinate BOTTOM_RIGHT = new Coordinate(BOTTOM, RIGHT);
 
-final Coordinate[] two = {
-        new Coordinate(TOP, RIGHT),
-        new Coordinate(BOTTOM, LEFT)
-};
+final Coordinate[] one = {MIDDLE_CENTER};
 
-final Coordinate[] three = {
-        one[0],
-        two[0],
-        two[1]
-};
+final Coordinate[] two = {TOP_RIGHT, BOTTOM_LEFT};
 
-final Coordinate[] four = {
-        new Coordinate(TOP, LEFT),
-        new Coordinate(TOP, RIGHT),
-        new Coordinate(BOTTOM, LEFT),
-        new Coordinate(BOTTOM, RIGHT)
-};
+final Coordinate[] three = {TOP_RIGHT, MIDDLE_CENTER, BOTTOM_LEFT};
+
+final Coordinate[] four = {TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT};
 
 final Coordinate[] five = {
-        new Coordinate(TOP, LEFT),
-        new Coordinate(TOP, RIGHT),
-        new Coordinate(MIDDLE, CENTER),
-        new Coordinate(BOTTOM, LEFT),
-        new Coordinate(BOTTOM, RIGHT)
+        TOP_LEFT, TOP_RIGHT, MIDDLE_CENTER, BOTTOM_LEFT, BOTTOM_RIGHT
 };
 
 final Coordinate[] six = {
-        new Coordinate(TOP, LEFT),
-        new Coordinate(TOP, RIGHT),
-        new Coordinate(MIDDLE, LEFT),
-        new Coordinate(MIDDLE, RIGHT),
-        new Coordinate(BOTTOM, LEFT),
-        new Coordinate(BOTTOM, RIGHT)
+        TOP_LEFT, TOP_RIGHT, MIDDLE_LEFT, MIDDLE_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
 };
 
 final Coordinate[][] diceFacesDots = {one, two, three, four, five, six};
@@ -108,8 +93,10 @@ void main() {
 
         for (int i = 0; i < faceDotsCoords.length; i++) {
             // Draw dot
-            float horizontalOffset = faceDotsCoords[i].horizontal * space * diceSize;
-            float verticalOffset = faceDotsCoords[i].vertical * space * diceSize;
+            Coordinate dotCoord = faceDotsCoords[i];
+
+            float horizontalOffset = dotCoord.horizontal * space * diceSize;
+            float verticalOffset = dotCoord.vertical * space * diceSize;
 
             float dotX = dicePosX - horizontalOffset;
             float dotY = dicePosY - verticalOffset;
