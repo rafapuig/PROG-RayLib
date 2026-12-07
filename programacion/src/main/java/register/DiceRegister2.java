@@ -88,13 +88,10 @@ void main() {
                 roundness, 0, 4, BLACK);
 
         // Draw dice face
-
         Coordinate[] faceDotsCoords = diceFacesDots[diceFace - 1];
 
-        for (int i = 0; i < faceDotsCoords.length; i++) {
+        for (Coordinate dotCoord : faceDotsCoords) {
             // Draw dot
-            Coordinate dotCoord = faceDotsCoords[i];
-
             float horizontalOffset = dotCoord.horizontal * space * diceSize;
             float verticalOffset = dotCoord.vertical * space * diceSize;
 
