@@ -2,7 +2,6 @@ import org.bytedeco.javacpp.Loader;
 
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
-import static org.bytedeco.javacpp.Loader.extractResource;
 
 final int SCREEN_HEIGHT = 1080;
 final int SCREEN_WIDTH = SCREEN_HEIGHT * 16 / 9;
